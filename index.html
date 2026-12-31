@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Football Pride</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101820;color:white;font-family:Arial,sans-serif}
+header{background:#071b14;padding:22px 16px;border-bottom:3px solid #00c878}
+.logo{font-size:27px;font-weight:bold;color:#00df88}
+.logo span{color:white}
+header p{color:#aaa;font-size:13px}
+nav{display:flex;overflow-x:auto;background:#17252d;padding:12px;gap:9px}
+nav button{background:#263943;color:white;border:0;padding:11px 16px;border-radius:7px;white-space:nowrap}
+nav button.active{background:#00a969}
+main{padding:16px;max-width:900px;margin:auto}
+h2{font-size:21px}
+.hero{background:linear-gradient(120deg,#075b3a,#102a36);padding:22px;border-radius:12px;margin:15px 0}
+.hero h1{font-size:27px;margin:5px 0}
+.hero p{color:#ddd}
+.tag{color:#00e99a;font-weight:bold}
+.card{background:#1b2a33;border:1px solid #34454e;border-radius:10px;padding:15px;margin:12px 0}
+.card h3{margin:5px 0 12px}
+.small{font-size:12px;color:#aab7bd}
+.pick{color:#00e99a;font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:11px 5px;border-bottom:1px solid #39464d;text-align:left}
+th{color:#00df88}
+input{padding:12px;width:100%;border-radius:7px;border:0;margin:8px 0}
+button{cursor:pointer}
+.action{background:#00a969;color:white;padding:11px;border:0;border-radius:7px}
+footer{text-align:center;color:#9ba9ae;padding:25px;font-size:12px}
+.page{display:none}
+.page.show{display:block}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">⚽ FOOTBALL <span>PRIDE</span></div>
+<p>Worldwide Football Predictions & Statistics</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">Home</button>
+<button onclick="showPage('fixtures',this)">Fixtures</button>
+<button onclick="showPage('predictions',this)">Predictions</button>
+<button onclick="showPage('statistics',this)">Statistics</button>
+<button onclick="showPage('premium',this)">Premium</button>
+</nav>
+
+<main>
+
+<section id="home" class="page show">
+<div class="hero">
+<p class="tag">WELCOME TO FOOTBALL PRIDE</p>
+<h1>Predict smarter. Follow football.</h1>
+<p>Your destination for football fixtures, match analysis, predictions and performance tracking worldwide.</p>
+<button class="action" onclick="showPage('predictions',document.querySelectorAll('nav button')[2])">Explore predictions</button>
+</div>
+
+<div class="card">
+<h3>🌍 Worldwide coverage</h3>
+<p>Follow football leagues and competitions around the world.</p>
+</div>
+<div class="card">
+<h3>📊 Match statistics</h3>
+<p>Track predictions, results and historical accuracy.</p>
+</div>
+<div class="card">
+<h3>⭐ Premium membership</h3>
+<p>Premium analysis and exclusive prediction features.</p>
+</div>
+</section>
+
+<section id="fixtures" class="page">
+<h2>📅 Football Fixtures</h2>
+<p class="small">Sample fixtures for website demonstration. Not live match data.</p>
+<div class="card">
+<h3>Premier League</h3>
+<p>Arsenal vs Chelsea</p>
+<p class="small">Fixture date and kickoff: To be updated</p>
+</div>
+<div class="card">
+<h3>La Liga</h3>
+<p>Barcelona vs Real Madrid</p>
+<p class="small">Fixture date and kickoff: To be updated</p>
+</div>
+<div class="card">
+<h3>Serie A</h3>
+<p>Inter Milan vs AC Milan</p>
+<p class="small">Fixture date and kickoff: To be updated</p>
+</div>
+</section>
+
+<section id="predictions" class="page">
+<h2>🎯 Match Predictions</h2>
+<p class="small">Illustrative examples only. These are not verified betting tips.</p>
+<div class="card">
+<h3>Arsenal vs Chelsea</h3>
+<p>Home win: <span class="pick">Example prediction</span></p>
+<p>Over 1.5 goals: <span class="pick">Example prediction</span></p>
+</div>
+<div class="card">
+<h3>Barcelona vs Real Madrid</h3>
+<p>Both teams to score: <span class="pick">Example prediction</span></p>
+</div>
+<div class="card">
+<h3>Inter Milan vs AC Milan</h3>
+<p>Under 3.5 goals: <span class="pick">Example prediction</span></p>
+</div>
+</section>
+
+<section id="statistics" class="page">
+<h2>📊 Accuracy Tracker</h2>
+<div class="card">
+<h3>Prediction performance</h3>
+<p>Total predictions: <span id="total">0</span></p>
+<p>Correct predictions: <span id="correct">0</span></p>
+<p>Accuracy: <span id="accuracy">0%</span></p>
+</div>
+<div class="card">
+<h3>Record a result</h3>
+<input id="totalInput" type="number" placeholder="Total settled predictions">
+<input id="correctInput" type="number" placeholder="Correct predictions">
+<button class="action" onclick="updateStats()">Update statistics</button>
+</div>
+</section>
+
+<section id="premium" class="page">
+<h2>⭐ Football Pride Premium</h2>
+<div class="card">
+<h3>Free Membership</h3>
+<p>Access basic predictions and fixtures.</p>
+<p class="pick">FREE</p>
+</div>
+<div class="card">
+<h3>Premium Membership</h3>
+<p>• Advanced match analysis</p>
+<p>• Detailed statistics</p>
+<p>• Exclusive predictions</p>
+<p>• Performance reports</p>
+<p class="pick">Premium features coming soon</p>
+</div>
+<p class="small">Membership payments and accounts are not yet activated.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 Football Pride. All rights reserved.</p>
+<p>Football analysis and predictions. Bet responsibly.</p>
+</footer>
+
+<script>
+function showPage(id,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+document.getElementById(id).classList.add('show');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+}
+function updateStats(){
+let t=Number(document.getElementById('totalInput').value);
+let c=Number(document.getElementById('correctInput').value);
+if(!Number.isInteger(t)||!Number.isInteger(c)||t<0||c<0||c>t){
+alert('Enter valid prediction totals.');
+return;
+}
+document.getElementById('total').textContent=t;
+document.getElementById('correct').textContent=c;
+document.getElementById('accuracy').textContent=(t?((c/t)*100).toFixed(1):0)+'%';
+}
+</script>
+
+</body>
+</html>
